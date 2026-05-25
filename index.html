@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İyi ki Doğdun Medine! ❤️</title>
+    <style>
+        /* Arka planı göz yormayan, lüks gece mavisi ve mor tonlarına çevirdik */
+        body {
+            background: radial-gradient(circle at center, #2c1a32 0%, #120c1f 100%);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            color: #ffffff;
+            text-align: center;
+            touch-action: manipulation;
+        }
+
+        /* Tüm içeriği ekranda tam ortalayan ana konteyner */
+        .main-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            color: #ff477e;
+            margin: 0 0 5px 0;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-shadow: 0 0 15px rgba(255, 71, 126, 0.4);
+        }
+
+        .instruction {
+            font-size: 1rem;
+            color: #b3a5c2;
+            margin: 0 0 50px 0;
+            font-style: italic;
+            transition: opacity 0.4s ease;
+        }
+
+        /* 3 Katmanlı Pasta Tasarımı */
+        .cake-wrapper {
+            position: relative;
+            width: 260px;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            cursor: pointer;
+        }
+
+        /* Pasta Katmanları */
+        .layer {
+            position: relative;
+            border-radius: 12px 12px 4px 4px;
+            box-shadow: inset 0 4px 0 rgba(255,255,255,0.3), 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Alt Katman */
+        .layer-bottom {
+            width: 250px;
+            height: 60px;
+            background: #e86084;
+            z-index: 1;
+        }
+        /* Krema detayı */
+        .layer-bottom::after {
+            content: ''; position: absolute; width: 100%; height: 12px;
+            background: #ffb703; top: 15px; left: 0; opacity: 0.6;
+        }
+
+        /* Orta Katman */
+        .layer-middle {
+            width: 190px;
+            height: 50px;
+            background: #f4acb7;
+            z-index: 2;
+            margin-bottom: -2px;
+        }
+
+        /* Üst Katman */
+        .layer-top {
+            width: 130px;
+            height: 45px;
+            background: #ffcad4;
+            z-index: 3;
+            margin-bottom: -2px;
+        }
+
+        /* Pasta Tabak/Standı */
+        .plate {
+            width: 280px;
+            height: 12px;
+            background: #3a2d4c;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            z-index: 0;
+            margin-top: -2px;
+            border: 1px solid #503e69;
+        }
+
+        /* 21 Adet Mum Alanı */
+        .candle-container {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 110px;
+            height: 40px;
+            z-index: 4;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 3px 4px;
+        }
+
+        /* Mumlar */
+        .candle {
+            position: relative;
+            width: 5px;
+            height: 25px;
+            background: linear-gradient(to top, #ff7b96, #ffe5ec);
+            border-radius: 2px 2px 0 0;
+        }
+
+        .candle::before {
+            content: "";
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 4px;
+            background: #ffcad4;
+        }
+
+        /* Mum Alevleri (Karanlık arka planda çok daha parlak duracak) */
+        .flame {
+            position: absolute;
+            top: -11px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 11px;
+            background: #ffb703;
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 8px #ffb703, 0 0 18px #fb8500, 0 0 30px #ffb703;
+            animation: flicker 0.25s infinite alternate;
+            transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.25) skewX(3deg); }
+        }
+
+        /* Sönen Mumlar */
+        .candle.blown-out .flame {
+            opacity: 0;
+            transform: translateX(-50%) scale(0);
+            pointer-events: none;
+        }
+
+        /* Doğum Günü Mesajı */
+        .message {
+            margin-top: 35px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #ffffff;
+            opacity: 0;
+            transform: scale(0.7);
+            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            line-height: 1.6;
+        }
+
+        .message.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .heart-text {
+            color: #ff477e;
+            font-size: 1.7rem;
+            display: block;
+            margin-top: 12px;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(255, 71, 126, 0.3);
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.06); }
+        }
+
+        /* Parıldayan Konfetiler */
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            opacity: 0;
+            animation: fall 3.5s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Her şeyi dikey ve yatayda kusursuz ortalayan kapsayıcı -->
+    <div class="main-wrapper">
+        <h1 id="main-title">Mutlu Yıllar Medine! 🥳</h1>
+        <p class="instruction" id="status-text">Mikrofona güçlüce üfle veya pastaya dokun! 🌬️🎂</p>
+
+        <!-- Yenilenen Katmanlı Pasta ve 21 Mum -->
+        <div class="cake-wrapper" onclick="startMagic()">
+            <div class="candle-container">
+                <!-- 21 Adet Mum -->
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+            </div>
+            
+            <div class="layer layer-top"></div>
+            <div class="layer layer-middle"></div>
+            <div class="layer layer-bottom"></div>
+            <div class="plate"></div>
+        </div>
+
+        <div class="message" id="wish-message">
+            🎉 İyi ki Doğdun Medine! 🎉
+            <span class="heart-text">Geleceğin gülüşün kadar güzel olsun... ❤️✨</span>
+        </div>
+    </div>
+
+    <script>
+        const statusText = document.getElementById('status-text');
+        const mainTitle = document.getElementById('main-title');
+        const candles = document.querySelectorAll('.candle');
+        const wishMessage = document.getElementById('wish-message');
+        let candlesBlown = false;
+
+        function startMagic() {
+            if (!candlesBlown) {
+                blowOutCandles();
+            }
+        }
+
+        // Mikrofon Algılama Sistemi
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            navigator.mediaDevices.getUserMedia({ audio: true, video: false })
+            .then(function(stream) {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const analyser = audioCtx.createAnalyser();
+                const microphone = audioCtx.createMediaStreamSource(stream);
+                const javascriptNode = audioCtx.createScriptProcessor(512, 1, 1);
+
+                analyser.smoothingTimeConstant = 0.7;
+                analyser.fftSize = 512;
+
+                microphone.connect(analyser);
+                analyser.connect(javascriptNode);
+                javascriptNode.connect(audioCtx.destination);
+
+                javascriptNode.onaudioprocess = function() {
+                    if (candlesBlown) return;
+
+                    const array = new Uint8Array(analyser.frequencyBinCount);
+                    analyser.getByteFrequencyData(array);
+                    let values = 0;
+
+                    for (let i = 0; i < array.length; i++) {
+                        values += array[i];
+                    }
+
+                    const average = values / array.length;
+
+                    if (average > 38) {
+                        blowOutCandles();
+                    }
+                };
+            })
+            .catch(function(err) {
+                console.log("Dokunmatik mod devrede.");
+            });
+        }
+
+        // Mumları Söndürme Fonksiyonu
+        function blowOutCandles() {
+            candlesBlown = true;
+            statusText.style.opacity = "0"; 
+            mainTitle.innerText = "İyi ki Doğdun! 🎈💖";
+
+            // Mumların sönme animasyonu
+            candles.forEach((candle, index) => {
+                setTimeout(() => {
+                    candle.classList.add('blown-out');
+                }, index * 40);
+            });
+
+            // Yazı ve Gece Parlayan Konfetiler
+            setTimeout(() => {
+                wishMessage.classList.add('show');
+                createGlowEffects();
+            }, 600);
+        }
+
+        // Karanlıkta Parlayan Gece Konfetileri
+        function createGlowEffects() {
+            const colors = ['#ff477e', '#ff7096', '#ff85a1', '#fbb1bd', '#ffb703', '#00f5d4', '#b79ced'];
+            const symbols = ['❤', '✨', '💖', '⭐'];
+
+            for (let i = 0; i < 75; i++) {
+                const element = document.createElement('div');
+                element.classList.add('confetti');
+                
+                if (Math.random() > 0.4) {
+                    element.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                    element.style.fontSize = (Math.random() * 10 + 15) + 'px';
+                    element.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    element.style.textShadow = '0 0 10px rgba(255,255,255,0.5)';
+                } else {
+                    element.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    element.style.width = (Math.random() * 6 + 5) + 'px';
+                    element.style.height = (Math.random() * 6 + 5) + 'px';
+                    element.style.borderRadius = '50%';
+                    element.style.boxShadow = '0 0 8px ' + element.style.backgroundColor;
+                }
+
+                element.style.left = Math.random() * 100 + 'vw';
+                element.style.animationDelay = Math.random() * 2 + 's';
+                element.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                
+                document.body.appendChild(element);
+            }
+        }
+    </script>
+</body>
+</html>
